@@ -1,0 +1,550 @@
+// Variables
+$primary-gradient: linear-gradient(to bottom right, #0f172a, #581c87, #0f172a);
+$purple-400: #c084fc;
+$purple-600: #9333ea;
+$purple-700: #7e22ce;
+$pink-400: #f472b6;
+$slate-700: #334155;
+$slate-600: #475569;
+$slate-900: #0f172a;
+$white-10: rgba(255, 255, 255, 0.1);
+$white-20: rgba(255, 255, 255, 0.2);
+$black-20: rgba(0, 0, 0, 0.2);
+
+// Mixins
+@mixin transition-all {
+  transition: all 0.3s ease;
+}
+
+@mixin hover-scale {
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+// Base styles
+.portfolio-container {
+  min-height: 100vh;
+  background: $primary-gradient;
+  color: white;
+}
+
+// Navigation
+.nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 50;
+  @include transition-all;
+
+  &.scrolled {
+    background-color: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  }
+
+  &.transparent {
+    background-color: transparent;
+  }
+
+  .nav-content {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+
+    @media (min-width: 640px) {
+      padding: 0 1.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      padding: 0 2rem;
+    }
+  }
+
+  .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 4rem;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    background: linear-gradient(to right, $purple-400, $pink-400);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .nav-menu {
+    display: none;
+    gap: 2rem;
+
+    @media (min-width: 768px) {
+      display: flex;
+    }
+
+    button {
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      text-transform: capitalize;
+      @include transition-all;
+
+      &:hover {
+        color: $purple-400;
+      }
+
+      &.active {
+        color: $purple-400;
+      }
+    }
+  }
+
+  .mobile-menu-button {
+    display: block;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+
+    @media (min-width: 768px) {
+      display: none;
+    }
+  }
+
+  .mobile-menu {
+    padding: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    @media (min-width: 768px) {
+      display: none;
+    }
+
+    button {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      text-transform: capitalize;
+      padding: 0.5rem 0;
+      @include transition-all;
+
+      &:hover {
+        color: $purple-400;
+      }
+    }
+  }
+}
+
+// Hero Section
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  padding-top: 4rem;
+
+  .hero-content {
+    text-align: center;
+    max-width: 56rem;
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    animation: fadeIn 1s ease-in;
+
+    @media (min-width: 640px) {
+      font-size: 4.5rem;
+    }
+  }
+
+  p {
+    font-size: 1.25rem;
+    color: #d1d5db;
+    margin-bottom: 2rem;
+
+    @media (min-width: 640px) {
+      font-size: 1.5rem;
+    }
+  }
+
+  .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+
+    a {
+      padding: 0.75rem;
+      background-color: $purple-600;
+      border-radius: 9999px;
+      @include transition-all;
+      @include hover-scale;
+
+      &:hover {
+        background-color: $purple-700;
+      }
+    }
+  }
+
+  .scroll-indicator {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    animation: bounce 2s infinite;
+  }
+}
+
+// About Section
+.about {
+  padding: 5rem 1rem;
+
+  .about-content {
+    max-width: 56rem;
+    margin: 0 auto;
+  }
+
+  h2 {
+    font-size: 2.25rem;
+    font-weight: bold;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .about-card {
+    background-color: $white-10;
+    backdrop-filter: blur(8px);
+    border-radius: 0.5rem;
+    padding: 2rem;
+
+    p {
+      font-size: 1.125rem;
+      color: #d1d5db;
+      line-height: 1.75;
+    }
+  }
+}
+
+// Skills Section
+.skills {
+  padding: 5rem 1rem;
+  background-color: $black-20;
+
+  .skills-content {
+    max-width: 72rem;
+    margin: 0 auto;
+  }
+
+  h2 {
+    font-size: 2.25rem;
+    font-weight: bold;
+    margin-bottom: 3rem;
+    text-align: center;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .skill-card {
+    background-color: $white-10;
+    backdrop-filter: blur(8px);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    @include transition-all;
+
+    &:hover {
+      background-color: $white-20;
+    }
+
+    .skill-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1rem;
+
+      svg {
+        margin-right: 0.5rem;
+        color: $purple-400;
+      }
+
+      h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        text-transform: capitalize;
+      }
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      li {
+        color: #d1d5db;
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.5rem;
+
+        &:before {
+          content: '';
+          width: 0.5rem;
+          height: 0.5rem;
+          background-color: $purple-400;
+          border-radius: 9999px;
+          margin-right: 0.5rem;
+          display: inline-block;
+        }
+      }
+    }
+  }
+}
+
+// Projects Section
+.projects {
+  padding: 5rem 1rem;
+
+  .projects-content {
+    max-width: 72rem;
+    margin: 0 auto;
+  }
+
+  h2 {
+    font-size: 2.25rem;
+    font-weight: bold;
+    margin-bottom: 3rem;
+    text-align: center;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .project-card {
+    background-color: $white-10;
+    backdrop-filter: blur(8px);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    @include transition-all;
+
+    &:hover {
+      background-color: $white-20;
+
+      h3 {
+        color: $purple-400;
+      }
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 0.75rem;
+      @include transition-all;
+    }
+
+    .description {
+      color: #d1d5db;
+      margin-bottom: 1rem;
+    }
+
+    .tech-section {
+      margin-bottom: 1rem;
+
+      h4 {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .tech-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+
+        span {
+          padding: 0.25rem 0.75rem;
+          background-color: rgba(147, 51, 234, 0.5);
+          border-radius: 9999px;
+          font-size: 0.875rem;
+        }
+      }
+    }
+
+    .features-section {
+      margin-bottom: 1rem;
+
+      h4 {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+          color: #d1d5db;
+          display: flex;
+          align-items: center;
+          margin-bottom: 0.25rem;
+
+          &:before {
+            content: '';
+            width: 0.375rem;
+            height: 0.375rem;
+            background-color: $purple-400;
+            border-radius: 9999px;
+            margin-right: 0.5rem;
+            display: inline-block;
+          }
+        }
+      }
+    }
+
+    .view-project {
+      display: flex;
+      align-items: center;
+      background: none;
+      border: none;
+      color: $purple-400;
+      cursor: pointer;
+      @include transition-all;
+
+      &:hover {
+        color: #c084fc;
+      }
+
+      svg {
+        margin-left: 0.5rem;
+      }
+    }
+  }
+}
+
+// Contact Section
+.contact {
+  padding: 5rem 1rem;
+  background-color: $black-20;
+
+  .contact-content {
+    max-width: 56rem;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: 2.25rem;
+    font-weight: bold;
+    margin-bottom: 2rem;
+  }
+
+  p {
+    font-size: 1.25rem;
+    color: #d1d5db;
+    margin-bottom: 2rem;
+  }
+
+  .contact-buttons {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+
+    @media (min-width: 640px) {
+      flex-direction: row;
+    }
+
+    a {
+      padding: 0.75rem 2rem;
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: white;
+      @include transition-all;
+
+      &.email-btn {
+        background-color: $purple-600;
+
+        &:hover {
+          background-color: $purple-700;
+          transform: scale(1.05);
+        }
+      }
+
+      &.github-btn {
+        background-color: $slate-700;
+
+        &:hover {
+          background-color: $slate-600;
+          transform: scale(1.05);
+        }
+      }
+
+      svg {
+        margin-right: 0.5rem;
+      }
+    }
+  }
+}
+
+// Footer
+.footer {
+  padding: 2rem;
+  text-align: center;
+  color: #9ca3af;
+  border-top: 1px solid #1f2937;
+
+  p {
+    margin: 0;
+  }
+}
+
+// Animations
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
